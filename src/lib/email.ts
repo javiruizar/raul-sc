@@ -9,7 +9,7 @@ export interface BudgetNotification {
   name: string;
   email: string;
   phone: string;
-  address?: string;
+  municipality: string;
   description: string;
   preferredDate?: string;
   fileUrls: string[];
@@ -76,7 +76,7 @@ export async function sendBudgetNotification(data: BudgetNotification) {
     ["Nombre", data.name],
     ["Teléfono", data.phone],
     ["Email", data.email],
-    ["Dirección", data.address || "No indicada"],
+    ["Municipio", data.municipality],
     ["Fecha preferida", data.preferredDate || "No indicada"],
     ["Fecha de solicitud", data.requestDate],
     ["Referencia", data.requestId],

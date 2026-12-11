@@ -60,7 +60,7 @@ export function BudgetForm({ compact = false }: { compact?: boolean }) {
     if (currentStep === 1) {
       fieldsToValidate = ["serviceType"];
     } else if (currentStep === 2) {
-      fieldsToValidate = ["description"];
+      fieldsToValidate = ["description", "municipality"];
     } else if (currentStep === 3) {
       fieldsToValidate = ["name", "email", "phone"];
     }

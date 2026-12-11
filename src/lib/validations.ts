@@ -7,6 +7,7 @@ const ACCEPTED_FILE_TYPES = [
   "image/webp",
   "application/pdf"
 ];
+const MUNICIPALITY_ERROR = "Selecciona el municipio o escribe uno de al menos 4 letras";
 
 // Esquema de validación para formulario de contacto
 export const contactFormSchema = z.object({
@@ -36,7 +37,11 @@ export const budgetFormSchema = z.object({
   name: z.string().min(2, "Introduce tu nombre completo"),
   email: z.string().email("Email inválido"),
   phone: z.string().min(9, "Teléfono inválido"),
-  address: z.string().optional(),
+  // Obligatorio: uno de la lista o, con "Otro", uno escrito de al menos 4 letras
+  municipality: z
+    .string({ error: MUNICIPALITY_ERROR })
+    .trim()
+    .refine((value) => (value.match(/\p{L}/gu) || []).length >= 4, MUNICIPALITY_ERROR),
   preferredDate: z.string().optional(),
   files: z.any()
     .refine((files: FileList | File[]) => {
