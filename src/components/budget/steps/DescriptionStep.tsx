@@ -4,6 +4,18 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Upload, FileText, X, Calendar } from "lucide-react"; // Añadido Calendar
+import { useState } from "react";
+
+// Municipios del desplegable; con "Otro" el cliente escribe el suyo
+const MUNICIPALITIES = [
+  "Pozoblanco",
+  "Villanueva de Córdoba",
+  "Pedroche",
+  "Torrecampo",
+  "Conquista",
+  "Cardeña",
+];
+const OTHER_MUNICIPALITY = "Otro";
 
 interface DescriptionStepProps {
   register: UseFormRegister<BudgetFormData>;
@@ -15,6 +27,19 @@ interface DescriptionStepProps {
 
 export function DescriptionStep({ register, errors, watch, setValue }: DescriptionStepProps) {
   const selectedFiles = watch("files") as FileList | undefined;
+
+  // Al volver a este paso se recupera la opción elegida
+  const municipalityValue = watch("municipality") || "";
+  const [municipality, setMunicipality] = useState(
+    !municipalityValue
+      ? ""
+      : MUNICIPALITIES.includes(municipalityValue)
+      ? municipalityValue
+      : OTHER_MUNICIPALITY
+  );
+  // Solo se revalida al cambiar si ya se mostraba el error, para no marcarlo al elegir "Otro"
+  const setMunicipalityValue = (value: string) =>
+    setValue("municipality", value, { shouldValidate: !!errors.municipality });
 
   const formatFileSize = (bytes: number) => {
     if (bytes === 0) return "0 Bytes";
@@ -54,6 +79,42 @@ export function DescriptionStep({ register, errors, watch, setValue }: Descripti
             <p className="text-sm font-medium text-red-500">{errors.description.message as string}</p>
           )}
         </div>
+      </div>
+
+      {/* SECCIÓN: MUNICIPIO DE LA OBRA */}
+      <div className="space-y-2 pt-4 border-t">
+        <Label htmlFor="municipality" className={errors.municipality ? "text-red-600" : ""}>
+          ¿En qué municipio sería la obra?
+        </Label>
+        <select
+          id="municipality"
+          value={municipality}
+          onChange={(e) => {
+            setMunicipality(e.target.value);
+            setMunicipalityValue(e.target.value === OTHER_MUNICIPALITY ? "" : e.target.value);
+          }}
+          className={`flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${errors.municipality && municipality !== OTHER_MUNICIPALITY ? "border-red-500 bg-red-50 focus-visible:ring-red-500" : ""}`}
+        >
+          <option value="">Selecciona un municipio</option>
+          {MUNICIPALITIES.map((area) => (
+            <option key={area} value={area}>
+              {area}
+            </option>
+          ))}
+          <option value={OTHER_MUNICIPALITY}>Otro</option>
+        </select>
+        {municipality === OTHER_MUNICIPALITY && (
+          <Input
+            aria-label="Escribe el municipio"
+            placeholder="Escribe el municipio"
+            value={municipalityValue}
+            onChange={(e) => setMunicipalityValue(e.target.value)}
+            className={errors.municipality ? "border-red-500 bg-red-50 focus-visible:ring-red-500" : ""}
+          />
+        )}
+        {errors.municipality && (
+          <p className="text-sm font-medium text-red-500">{errors.municipality.message as string}</p>
+        )}
       </div>
 
       {/* NUEVA SECCIÓN: FECHA PREFERIDA */}

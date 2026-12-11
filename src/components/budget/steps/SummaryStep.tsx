@@ -58,10 +58,10 @@ export function SummaryStep({ formData }: SummaryStepProps) {
             {formData.description || "No especificada"}
           </p>
           
-          {formData.address && (
+          {formData.municipality && (
             <div className="mt-4 flex items-start text-sm text-neutral-800/70">
               <MapPin className="h-4 w-4 mr-2 mt-0.5 flex-shrink-0" />
-              <span>{formData.address}</span>
+              <span>{formData.municipality}</span>
             </div>
           )}
           

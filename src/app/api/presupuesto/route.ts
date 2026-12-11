@@ -16,8 +16,8 @@ export async function POST(request: Request) {
       name: formData.get("name"),
       email: formData.get("email"),
       phone: formData.get("phone"),
+      municipality: formData.get("municipality"),
       // Añadir || undefined a los campos opcionales
-      address: formData.get("address") || undefined, 
       preferredDate: formData.get("preferredDate") || undefined,
     };
 
@@ -109,7 +109,7 @@ export async function POST(request: Request) {
       validatedData.name,
       validatedData.email,
       validatedData.phone,
-      validatedData.address || "N/A",
+      validatedData.municipality,
       validatedData.description,
       uploadedFilePaths.join(", "),
       validatedData.preferredDate || "N/A",
@@ -127,7 +127,7 @@ export async function POST(request: Request) {
       name: validatedData.name,
       email: validatedData.email,
       phone: validatedData.phone,
-      address: validatedData.address,
+      municipality: validatedData.municipality,
       description: validatedData.description,
       preferredDate: validatedData.preferredDate,
       fileUrls: uploadedFilePaths,

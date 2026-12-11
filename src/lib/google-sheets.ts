@@ -20,7 +20,12 @@ export async function appendToSheet(data: string[]) {
 
     await sheets.spreadsheets.values.append({
       spreadsheetId,
-      range: 'Presupuestos!A:J', // Apunta a la pestaña "Presupuestos"
+      // Solo la columna A: Sheets busca la "tabla" dentro de este rango para saber dónde
+      // añadir. Con A:J, si las últimas filas tenían una celda vacía (p. ej. sin ficheros),
+      // podía tomar como tabla las columnas de después del hueco y escribir la fila desplazada.
+      range: 'Presupuestos!A:A',
+      // Inserta una fila nueva en lugar de escribir sobre celdas vacías que pueda haber debajo
+      insertDataOption: 'INSERT_ROWS',
       // RAW: los valores se guardan como texto literal, sin interpretarlos.
       // Evita la inyección de fórmulas (p. ej. una descripción que empiece por "=")
       // y que Sheets convierta el teléfono "+34..." en número.
