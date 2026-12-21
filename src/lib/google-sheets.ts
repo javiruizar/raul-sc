@@ -13,7 +13,8 @@ async function getSheetsClient() {
   return google.sheets({ version: 'v4', auth });
 }
 
-export async function appendToSheet(data: string[]) {
+// `sheetName`: pestaña de la hoja donde se añade la fila ("Presupuestos" o "Candidaturas")
+export async function appendToSheet(data: string[], sheetName: string = 'Presupuestos') {
   try {
     const sheets = await getSheetsClient();
     const spreadsheetId = process.env.GOOGLE_SHEET_ID;
@@ -23,7 +24,7 @@ export async function appendToSheet(data: string[]) {
       // Solo la columna A: Sheets busca la "tabla" dentro de este rango para saber dónde
       // añadir. Con A:J, si las últimas filas tenían una celda vacía (p. ej. sin ficheros),
       // podía tomar como tabla las columnas de después del hueco y escribir la fila desplazada.
-      range: 'Presupuestos!A:A',
+      range: `${sheetName}!A:A`,
       // Inserta una fila nueva en lugar de escribir sobre celdas vacías que pueda haber debajo
       insertDataOption: 'INSERT_ROWS',
       // RAW: los valores se guardan como texto literal, sin interpretarlos.
