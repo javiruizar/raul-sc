@@ -7,7 +7,7 @@ const BASE_URL = "https://raul.javierruiz.org";
 // Fecha de referencia del último despliegue con cambios de contenido.
 // Actualizar manualmente cuando se modifique contenido estático significativo.
 // NO usar new Date() — causaría que Google vea cambios en cada build.
-const LAST_CONTENT_UPDATE = new Date("2026-11-27");
+const LAST_CONTENT_UPDATE = new Date("2026-12-21");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Rutas estáticas principales
@@ -47,6 +47,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: LAST_CONTENT_UPDATE,
       changeFrequency: "yearly",
       priority: 0.7,
+    },
+    {
+      url: `${BASE_URL}/trabaja-con-nosotros`,
+      lastModified: LAST_CONTENT_UPDATE,
+      changeFrequency: "monthly",
+      priority: 0.6,
     },
     // Páginas legales eliminadas del sitemap.
     // Tienen robots noindex → incluirlas aquí envía señales contradictorias a Google.

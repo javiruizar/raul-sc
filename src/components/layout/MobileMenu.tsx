@@ -22,7 +22,7 @@ export function MobileMenu({ navigation, servicesMenu }: MobileMenuProps) {
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger asChild className="md:hidden">
+      <SheetTrigger asChild className="lg:hidden">
         <Button variant="ghost" size="icon">
           <Menu className="h-6 w-6" />
           <span className="sr-only">Abrir menú de navegación</span>

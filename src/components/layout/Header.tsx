@@ -10,6 +10,7 @@ const navigation = [
   { name: "Servicios", href: "/servicios" },
   { name: "Proyectos", href: "/proyectos" },
   { name: "Sobre Nosotros", href: "/sobre-nosotros" },
+  { name: "Trabaja con nosotros", href: "/trabaja-con-nosotros" },
   { name: "Contacto", href: "/contacto" },
 ];
 
@@ -39,16 +40,16 @@ export function Header() {
                 className="object-contain h-full w-full"
               />
             </div>
-            {/* Entre md y xl el nombre completo no cabe junto al menú: se muestra solo el logo. */}
-            <div className="hidden sm:block md:hidden xl:block">
+            {/* Entre lg y 2xl el nombre completo no cabe junto al menú: se muestra solo el logo. */}
+            <div className="hidden sm:block lg:hidden 2xl:block">
               <span className="font-heading text-xl font-bold text-secondary whitespace-nowrap">
                 {siteConfig.name}
               </span>
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Navegación principal de escritorio" className="hidden md:flex md:items-center md:space-x-6">
+          {/* Desktop Navigation: desde lg; por debajo no cabe y se usa el menú móvil */}
+          <nav aria-label="Navegación principal de escritorio" className="hidden lg:flex lg:items-center lg:space-x-6">
             {navigation.map((item) => {
               if (item.name === "Servicios") {
                 return (
@@ -79,7 +80,7 @@ export function Header() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="text-sm font-medium text-neutral-800 transition-colors hover:text-primary"
+                  className="text-sm font-medium text-neutral-800 transition-colors hover:text-primary whitespace-nowrap"
                 >
                   {item.name}
                 </Link>
@@ -88,7 +89,7 @@ export function Header() {
           </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex md:items-center md:space-x-4">
+          <div className="hidden lg:flex lg:items-center lg:space-x-4 lg:ml-4">
             <a
               href={`tel:${siteConfig.contact.phoneLink}`}
               className="hidden lg:flex items-center space-x-2 text-sm text-neutral-800 hover:text-primary whitespace-nowrap"
