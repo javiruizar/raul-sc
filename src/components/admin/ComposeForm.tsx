@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Paperclip, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,6 +23,20 @@ interface ComposeFormProps {
 
 type Status = { type: "success" | "error"; message: string } | null;
 
+// Tiempo sin teclear antes de redibujar la vista previa. Cada redibujo recarga el iframe y vuelve a
+// pedir el logo a la web: hacerlo en cada tecla generaba cientos de peticiones y el anti-DDoS de
+// Vercel acabó retando la IP del panel (2026-12-21).
+const PREVIEW_DELAY_MS = 500;
+
+function useDebouncedValue<T>(value: T, delay: number): T {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(timer);
+  }, [value, delay]);
+  return debounced;
+}
+
 function formatSize(bytes: number): string {
   return bytes < 1024 * 1024 ? `${Math.ceil(bytes / 1024)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
@@ -43,12 +57,19 @@ export function ComposeForm({ initialTo, initialSubject, initialBody }: ComposeF
 
   // Vista previa con la misma plantilla que usa el servidor. El logo se pide con ruta relativa:
   // el iframe con srcDoc la resuelve contra esta web, así se ve también en desarrollo.
+  const previewSubject = useDebouncedValue(subject, PREVIEW_DELAY_MS);
+  const previewBody = useDebouncedValue(body, PREVIEW_DELAY_MS);
   const previewHtml = useMemo(
     () =>
       sender
-        ? renderCorporateEmail({ sender, subject: subject || "(sin asunto)", body, logoUrl: "/logo-email.png" }).html
+        ? renderCorporateEmail({
+            sender,
+            subject: previewSubject || "(sin asunto)",
+            body: previewBody,
+            logoUrl: "/logo-email.png",
+          }).html
         : "",
-    [sender, subject, body]
+    [sender, previewSubject, previewBody]
   );
 
   function addFiles(list: FileList | null) {
