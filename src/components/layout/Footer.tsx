@@ -15,6 +15,7 @@ const navigation = {
     { name: "Proyectos", href: "/proyectos" },
     { name: "Contacto", href: "/contacto" },
     { name: "Presupuesto", href: "/presupuesto" },
+    { name: "Trabaja con nosotros", href: "/trabaja-con-nosotros" },
   ],
   legal: [
     { name: "Aviso Legal", href: "/aviso-legal" },

@@ -14,9 +14,16 @@ if (process.env.CLOUDINARY_CLOUD_NAME) {
  * Sube un archivo a Cloudinary
  * @param file Archivo a subir (objeto File nativo)
  * @param folderName Nombre de la carpeta en Cloudinary (opcional)
+ * @param options.publicId Nombre del archivo dentro de la carpeta (opcional; si no, Cloudinary genera uno).
+ *   Los archivos que no son imagen ni PDF (p. ej. Word) se guardan como "raw" y su
+ *   publicId debe llevar la extensión para que se descarguen con ella.
  * @returns La URL pública segura del archivo subido
  */
-export async function uploadImageToCloudinary(file: File, folderName: string = 'presupuestos'): Promise<string> {
+export async function uploadImageToCloudinary(
+  file: File,
+  folderName: string = 'presupuestos',
+  options: { publicId?: string } = {}
+): Promise<string> {
   if (!process.env.CLOUDINARY_CLOUD_NAME && !process.env.CLOUDINARY_URL) {
     throw new Error('Cloudinary no está configurado en las variables de entorno.');
   }
@@ -30,6 +37,7 @@ export async function uploadImageToCloudinary(file: File, folderName: string = '
       {
         folder: folderName,
         resource_type: 'auto', // Permite imágenes, videos, pdfs, etc.
+        ...(options.publicId ? { public_id: options.publicId } : {}),
       },
       (error, result) => {
         if (error) {
