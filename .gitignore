@@ -55,3 +55,10 @@ next-env.d.ts
 
 /src/generated/prisma
 /public/uploads
+# Ficheros locales de trabajo (no forman parte de la web)
+# Configuración del servidor MCP de WebStorm
+.mcp.json
+# Contexto de Claude Code, planes y material de trabajo
+CLAUDE.md
+plan_*.md
+contenido-servicios-raul.md
